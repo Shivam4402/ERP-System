@@ -1,0 +1,289 @@
+﻿@* @model ERP_Model.Models.StudentRegistrationViewModel *@
+
+@* @{ *@
+@*     ViewData["Title"] = "Registration"; *@
+@*     Layout = "~/Views/Shared/_Layout.cshtml"; *@
+
+@*     var locationList = ViewData["LocationList"] as List<ERP_Model.Models.TblLocation>; *@
+@*     var centerList = ViewData["CenterList"] as List<ERP_Model.Models.TblCenterDetail>; *@
+@* } *@
+
+@* <div class="row"> *@
+@*     <div class="col-md-6 offset-md-3"> *@
+@*         <form method="post" enctype="multipart/form-data"> *@
+@*             @Html.AntiForgeryToken() *@
+
+@*             <div class="card"> *@
+@*                 <div class="card-header bg-primary text-white"> *@
+@*                     <h4>!!.Registration Form.!!</h4> *@
+@*                 </div> *@
+
+@*                 <div class="card-body"> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Email:</label> *@
+@*                         @Html.TextBoxFor(e => e.Email, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.Email)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Password:</label> *@
+@*                         @Html.PasswordFor(e => e.Password, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.Password)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Confirm Password:</label> *@
+@*                         @Html.PasswordFor(e => e.ConfirmPassword, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.ConfirmPassword)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Student Code:</label> *@
+@*                         @Html.TextBoxFor(e => e.StudentCode, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.StudentCode)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>First Name:</label> *@
+@*                         @Html.TextBoxFor(e => e.FirstName, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.FirstName)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Middle Name:</label> *@
+@*                         @Html.TextBoxFor(e => e.MiddleName, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.MiddleName)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Last Name:</label> *@
+@*                         @Html.TextBoxFor(e => e.LastName, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.LastName)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Mobile Number:</label> *@
+@*                         @Html.TextBoxFor(e => e.MobileNumber, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.MobileNumber)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Alternative Number:</label> *@
+@*                         @Html.TextBoxFor(e => e.AlternativeNumber, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.AlternativeNumber)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Birth Date:</label> *@
+@*                         @Html.TextBoxFor(e => e.BirthDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.BirthDate)</span> *@
+@*                     </div> *@
+
+@*                        <div class="mb-3">    *@
+@*                            <label>Photo:</label>    *@
+@*                            <input type="file" name="photo" class="form-control" />    *@
+@*                        </div>    *@
+
+@*                      <div class="mb-3">  *@
+@*                          <label>Location:</label>  *@
+@*                          <select id="ddLocation" name="LocationId" class="form-control">  *@
+@*                              <option selected disabled>Select Location</option>  *@
+@*                              @foreach (var l in locationList)  *@
+@*                              {  *@
+@*                                  <option value="@l.LocationId">@l.LocationName</option>  *@
+@*                              }  *@
+@*                          </select>  *@
+@*                      </div>  *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Local Address:</label> *@
+@*                         @Html.TextBoxFor(e => e.LocalAddress, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.LocalAddress)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Permanent Address:</label> *@
+@*                         @Html.TextBoxFor(e => e.PermanentAddress, new { @class = "form-control" }) *@
+@*                         <span class="text-danger">@Html.ValidationMessageFor(e => e.PermanentAddress)</span> *@
+@*                     </div> *@
+
+@*                     <div class="mb-3"> *@
+@*                         <label>Center:</label> *@
+@*                         <select id="ddCenter" name="CenterId" class="form-control"> *@
+@*                             <option selected disabled>Select Center</option> *@
+@*                             @foreach (var c in centerList) *@
+@*                             { *@
+@*                                 <option value="@c.CenterId">@c.CenterName</option> *@
+@*                             } *@
+@*                         </select> *@
+@*                     </div> *@
+
+@*                 </div> *@
+
+@*                 <div class="card-footer"> *@
+@*                     <input type="submit" value="Submit" class="btn btn-primary" /> *@
+@*                     <input type="reset" value="Clear" class="btn btn-danger" /> *@
+@*                 </div> *@
+
+@*                 <div class="text-danger m-2"> *@
+@*                     @Html.ValidationSummary() *@
+@*                 </div> *@
+
+@*             </div> *@
+@*         </form> *@
+@*     </div> *@
+@* </div> *@
+
+
+
+
+@model ERP_Model.Models.StudentRegistrationViewModel
+
+@{
+    ViewData["Title"] = "Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var locationList = ViewData["LocationList"] as List<ERP_Model.Models.TblLocation>;
+    var centerList = ViewData["CenterList"] as List<ERP_Model.Models.TblCenterDetail>;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <form method="post" enctype="multipart/form-data" class="needs-validation">
+
+            @Html.AntiForgeryToken()
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>!!. Registration Form .!!</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- Email & Password -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label>Email</label>
+                            @Html.TextBoxFor(e => e.Email, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.Email)</span>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Password</label>
+                            @Html.PasswordFor(e => e.Password, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.Password)</span>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Confirm Password</label>
+                            @Html.PasswordFor(e => e.ConfirmPassword, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.ConfirmPassword)</span>
+                        </div>
+                    </div>
+
+                    <!-- Student Code -->
+                    <div class="mt-3">
+                        <label>Student Code</label>
+                        @Html.TextBoxFor(e => e.StudentCode, new { @class = "form-control" })
+                        <span class="text-danger">@Html.ValidationMessageFor(e => e.StudentCode)</span>
+                    </div>
+
+                    <!-- Name Fields -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-4">
+                            <label>First Name</label>
+                            @Html.TextBoxFor(e => e.FirstName, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.FirstName)</span>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Middle Name</label>
+                            @Html.TextBoxFor(e => e.MiddleName, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.MiddleName)</span>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Last Name</label>
+                            @Html.TextBoxFor(e => e.LastName, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.LastName)</span>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label>Mobile Number</label>
+                            @Html.TextBoxFor(e => e.MobileNumber, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.MobileNumber)</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Alternative Number</label>
+                            @Html.TextBoxFor(e => e.AlternativeNumber, new { @class = "form-control" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.AlternativeNumber)</span>
+                        </div>
+                    </div>
+
+                    <!-- Birth Date & Photo -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label>Birth Date</label>
+                            @Html.TextBoxFor(e => e.BirthDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            <span class="text-danger">@Html.ValidationMessageFor(e => e.BirthDate)</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Photo</label>
+                            <input type="file" name="photo" class="form-control" />
+                        </div>
+                    </div>
+
+                    <!-- Location & Center -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <label>Location</label>
+                            <select id="ddLocation" name="LocationId" class="form-control">
+                                <option selected disabled>Select Location</option>
+                                @foreach (var l in locationList)
+                                {
+                                    <option value="@l.LocationId">@l.LocationName</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Center</label>
+                            <select id="ddCenter" name="CenterId" class="form-control">
+                                <option selected disabled>Select Center</option>
+                                @foreach (var c in centerList)
+                                {
+                                    <option value="@c.CenterId">@c.CenterName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Addresses -->
+                    <div class="mt-3">
+                        <label>Local Address</label>
+                        @Html.TextBoxFor(e => e.LocalAddress, new { @class = "form-control" })
+                        <span class="text-danger">@Html.ValidationMessageFor(e => e.LocalAddress)</span>
+                    </div>
+
+                    <div class="mt-1">
+                        <label>Permanent Address</label>
+                        @Html.TextBoxFor(e => e.PermanentAddress, new { @class = "form-control" })
+                        <span class="text-danger">@Html.ValidationMessageFor(e => e.PermanentAddress)</span>
+                    </div>
+
+                </div>
+
+                <div class="card-footer text-center">
+                    <input type="submit" value="Submit" class="btn btn-primary px-4 btn-lg  " />
+                    <input type="reset" value="Clear" class="btn btn-danger px-4 ms-2 btn-lg" />
+                </div>
+
+
+
+                <div class="text-danger m-2 text-center">
+                    <hr />
+                    @Html.ValidationSummary()
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

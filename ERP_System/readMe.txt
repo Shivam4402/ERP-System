@@ -1,0 +1,1 @@
+﻿Scaffold-DbContext "Server=SHIVAM-TIKONE\SQLEXPRESS;Database=ERPSystemDB;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -force

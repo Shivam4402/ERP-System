@@ -1,0 +1,141 @@
+﻿@model ERP_Model.Models.TblLeadSource
+
+@{
+    ViewData["Title"] = "Lead Source";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var leadSources = ViewData["LeadSourceList"] as List<ERP_Model.Models.TblLeadSource>;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" action="/MasterArea/LeadSource/Index">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.Lead Source Form.!!</h4>
+                </div>
+                <div class="card-body">
+                    @Html.HiddenFor(e => e.SourceId, new { id = "txtleadsourceid" })
+
+                    <div class="mb-3">
+                        <label>Lead Source Name:</label>
+                        @Html.TextBoxFor(e => e.SourceName, new { @class = "form-control", id = "txtleadsource" })
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                    <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateLeadSource()" />
+                    <input type="button" value="Clear" class="btn btn-danger" onclick="ClearData()" />
+                </div>
+            </div>
+        </form>
+
+        @if (ViewData["msg"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                @ViewData["msg"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Lead Source Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (leadSources != null && leadSources.Any())
+                {
+                    int i = 1;
+                    foreach (var s in leadSources)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@s.SourceName</td>
+                            <td>
+                                <input type="button" value="View" onclick="ViewLeadSource(@s.SourceId)" class="btn btn-warning btn-sm" />
+                                <input type="button" value="Delete" onclick="DeleteLeadSource(@s.SourceId)" class="btn btn-danger btn-sm" />
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="3">No records found</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const ViewLeadSource = async (id) => {
+        const response = await fetch("/MasterArea/LeadSource/GetById/" + id);
+        const data = await response.json();
+
+        console.log(data);
+
+        document.getElementById("txtleadsourceid").value = data.sourceId;
+        document.getElementById("txtleadsource").value = data.sourceName;
+
+        document.getElementById("btnupdate").removeAttribute("hidden");
+        document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+    }
+
+    const UpdateLeadSource = async () => {
+        const source = {
+            SourceId: document.getElementById("txtleadsourceid").value,
+            SourceName: document.getElementById("txtleadsource").value
+        };
+
+        const response = await fetch("/MasterArea/LeadSource/Update", {
+            method: "POST",
+            body: JSON.stringify(source),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert(result.message);
+            location.reload();
+        } else {
+            alert("Update failed.");
+        }
+    };
+
+    const DeleteLeadSource = async (id) => {
+        if (confirm("Are you sure you want to delete this lead source?")) {
+            const response = await fetch("/MasterArea/LeadSource/Delete/" + id, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert(result.message);
+                location.reload();
+            } else {
+                alert("Failed to delete.");
+            }
+        }
+    };
+
+    const ClearData = () => {
+        document.getElementById("txtleadsource").value = "";
+        document.getElementById("btnsubmit").removeAttribute("hidden");
+        document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+    }
+
+    ClearData();
+</script>

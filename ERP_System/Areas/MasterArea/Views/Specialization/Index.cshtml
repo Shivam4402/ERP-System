@@ -1,0 +1,158 @@
+﻿@model ERP_Model.Models.TblSpecialization
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+
+    var specializationList = ViewData["SpecializationList"] as List <ERP_Model.Models.TblSpecialization>;
+    var qualifications = ViewData["Qualifications"] as List<ERP_Model.Models.TblQualification>;
+}
+
+
+
+<div class="row">
+    <div class="col-md-4">
+
+        <form method="post" action="/MasterArea/Specialization/Index">
+            @Html.HiddenFor(e => e.SpecializationId, new { id = "txtspecializationid" })
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.Specialization Form.!!</h4>
+                </div>
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label>Qualification:</label>
+                        <select id="ddlqualification" name="QualificationId" class="form-control">
+                            <option value="">-- Select Qualification --</option>
+                            @foreach (var q in qualifications)
+                            {
+                                <option value="@q.QualificationId">@q.QualificationName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Specialization Name:</label>
+                        @Html.TextBoxFor(e => e.SpecializationName, new { @class = "form-control", id = "txtspecialization" })
+                    </div>
+
+                   
+                </div>
+
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                    <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateSpecialization()" />
+                    <input type="button" value="Clear" class="btn btn-danger" onclick="ClearData()" />
+                </div>
+            </div>
+        </form>
+
+        @if (ViewData["msg"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                @ViewData["msg"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Specialization Name</th>
+                    <th>Qualification</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (specializationList != null && specializationList.Any())
+                {
+                    int i = 1;
+                    foreach (var s in specializationList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@s.SpecializationName</td>
+                            <td>@s.Qualification?.QualificationName</td>
+                            <td>
+                                <input type='button' value='View' onclick='ViewSpecialization(@s.SpecializationId)' class='btn btn-warning btn-sm' />
+                                <input type='button' value='Delete' onclick='DeleteSpecialization(@s.SpecializationId)' class='btn btn-danger btn-sm' />
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const ViewSpecialization = async (id) => {
+        const response = await fetch("/MasterArea/Specialization/GetById/" + id);
+        const data = await response.json();
+
+        document.getElementById("txtspecializationid").value = data.specializationId;
+        document.getElementById("txtspecialization").value = data.specializationName;
+        document.getElementById("ddlqualification").value = data.qualificationId;
+
+        document.getElementById("btnupdate").removeAttribute("hidden");
+        document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+    }
+
+    const UpdateSpecialization = async () => {
+        const s = {
+            SpecializationId: document.getElementById("txtspecializationid").value,
+            SpecializationName: document.getElementById("txtspecialization").value,
+            QualificationId: document.getElementById("ddlqualification").value
+        };
+
+        const response = await fetch("/MasterArea/Specialization/Update", {
+            method: 'POST',
+            body: JSON.stringify(s),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert(result.message);
+            location.reload();
+        } else {
+            alert("Update failed.");
+        }
+    }
+
+    const DeleteSpecialization = async (id) => {
+        if (confirm("Really want to delete this specialization?")) {
+            const response = await fetch("/MasterArea/Specialization/Delete/" + id, {
+                method: 'POST',
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert(result.message);
+                location.reload();
+            }
+        }
+    }
+
+    const ClearData = () => {
+        document.getElementById("txtspecialization").value = "";
+        document.getElementById("ddlqualification").selectedIndex = 0;
+        document.getElementById("btnsubmit").removeAttribute("hidden");
+        document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+    }
+
+    ClearData();
+</script>

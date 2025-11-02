@@ -1,0 +1,44 @@
+﻿@model ERP_Model.Models.TblTrainingCourse
+
+@{
+    ViewData["Title"] = "DownloadCourseSyllabus";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@Model.CourseName (@Model.CourseCode)</h2>
+
+<h3>Course Details</h3>
+<table>
+    <tr>
+        <td>Course Name</td>
+        <td>@Model.CourseName</td>
+    </tr>
+    <tr>
+        <td>Course Code</td>
+        <td>@Model.CourseCode</td>
+    </tr>
+</table>
+
+<h3>Fees</h3>
+<ul>
+    @foreach (var f in Model.TblTrainingCourseFees)
+    {
+        <li>@f.Amount (@f.FeeMode.FeeModeName)</li>
+    }
+</ul>
+
+<h3>Syllabus</h3>
+<ul>
+    @foreach (var t in Model.TblTrainingCourseTopics)
+    {
+        <li>
+            <strong>@t.Topic.TopicName</strong>
+            <ul>
+                @foreach (var content in t.Topic.TblTopicContents)
+                {
+                    <li>@content.ContentName</li>
+                }
+            </ul>
+        </li>
+    }
+</ul>

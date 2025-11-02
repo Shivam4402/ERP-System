@@ -1,0 +1,195 @@
+﻿@model ERP_Model.Models.TblQualification
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+    var qualifications = ViewData["QualificationList"] as List<ERP_Model.Models.TblQualification>;
+
+}
+
+
+<div class="row">
+
+    <div class="col-md-4">
+
+      
+
+
+        <form method="post" action="/MasterArea/Qualification/Index">
+            
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.Qualification Form.!!</h4>
+                </div>
+                <div class="card-body">
+
+                    @Html.HiddenFor(e => e.QualificationId, new { id = "txtqualificationid" })
+
+                    <div class="mb-3">
+                        <label>Qualification Name:</label>
+                        @Html.TextBoxFor(e => e.QualificationName, new { @class = "form-control", id = "txtqualification" })
+                    </div>
+
+                </div>
+
+                <div class="card-footer">   
+                    <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                    <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateQualification()" />
+                    <input type="button" value="Clear" class="btn btn-danger" onclick="ClearData()" />
+
+                </div>
+
+            </div>
+        
+        
+        
+        </form>
+            
+
+
+
+        @* Success Alert *@ 
+
+        @if (ViewData["msg"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @ViewData["msg"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Qualification Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @if (qualifications != null && qualifications.Any())
+                {
+                    int i = 1;
+                    foreach (var q in qualifications)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@q.QualificationName</td>
+
+                            <td>
+                                <input type='button' value='View' onclick='ViewQualification(@q.QualificationId)' class='btn btn-warning btn-sm' />&nbsp;
+                                <input type='button' value='Delete' onclick='DeleteQualification(@q.QualificationId)' class='btn btn-danger btn-sm' />
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="2">No records found</td></tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    const ViewQualification = async (id) => {
+            
+          const response = await fetch("/MasterArea/Qualification/GetById/" + id);
+          const data = await response.json();
+          console.log(data);
+
+          document.getElementById("txtqualificationid").value = data.qualificationId;
+          document.getElementById("txtqualification").value = data.qualificationName;
+
+
+           document.getElementById("btnupdate").removeAttribute("hidden");
+           document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+
+       }
+
+
+
+    const UpdateQualification = async () => {
+
+        var q = {
+            "QualificationId": document.getElementById("txtqualificationid").value,
+            "QualificationName": document.getElementById("txtqualification").value
+        };
+
+        console.log(q);
+
+        const response = await fetch("/MasterArea/Qualification/Update", {
+            method: 'POST', 
+            body: JSON.stringify(q),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });     
+
+        const result = await response.json();
+        console.log(result);
+
+        if (result.success) {
+            alert(result.message);
+            location.reload(); // refresh to reflect changes
+        } else {
+            alert("Update failed.");
+        }
+
+        ClearData();
+        
+    }
+
+
+
+    const DeleteQualification = async (id) => {
+
+        if (confirm("Really want to delete this qualification?")) {
+
+            const response = await fetch("/MasterArea/Qualification/Delete/" + id, {
+                method: 'POST', // using POST instead of DELETE
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const result = await response.json();
+            console.log(result);
+
+            if (result.success) {
+                alert(result.message);
+                location.reload();
+            } else {
+                alert("Failed to delete.");
+            }
+        }
+    };
+
+
+
+       const ClearData = () => {
+
+            document.getElementById("txtqualification").value = "";
+
+            document.getElementById("btnsubmit").removeAttribute("hidden");
+            document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+        }
+
+        ClearData();
+
+
+</script>

@@ -1,0 +1,101 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+@model ERP_Model.Models.RoleModel
+
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var roleList = ViewData["ListOfRoles"] as List<IdentityRole>;
+
+}
+
+
+<div class="row">
+    <div class="col-md-4">
+
+
+        @if (ViewBag.msg != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @ViewBag.msg
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <form method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.Role Form.!!</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label>Enter Role Name:</label>
+                        @Html.TextBoxFor(e => e.RoleName, new { @class = "form-control" })
+                        <span style="color:red">@Html.ValidationMessageFor(e => e.RoleName)</span>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" />
+                    <input type="reset" value="Clear" class="btn btn-danger" />
+
+                </div>
+
+
+                <div style="color:red">
+                    @Html.ValidationSummary()
+                </div>
+
+            </div>
+
+        </form>
+
+
+    </div>
+
+
+    <div class="col-md-8 mt-3">
+        <table class="table table-bordered table-hover text-center">
+            <thead class="bg-dark text-light">
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Role Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+
+
+                @if (roleList != null && roleList.Any())
+                {
+                    int i = 1;
+                    foreach (var d in roleList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@d.Name</td>
+                            <td><a href="/Admin/EditRole?roleId=@d.Id">Edit</a></td>
+
+
+
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="2">No records found</td></tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

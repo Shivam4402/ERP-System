@@ -1,0 +1,303 @@
+﻿
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ERP_System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ERP_System.styles.css" asp-append-version="true" />
+    <style>
+        body {
+        font-family: 'Bookman Old Style';
+        background-color: #f8f9fa;
+        }
+
+        a {
+        text-decoration: none;
+        }
+
+        .sidebar {
+        min-height: calc(100vh - 120px); /* full height minus header/footer */
+        background-color: #fff;
+        border-right: 1px solid #dee2e6;
+        padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    if (User.IsInRole("Admin"))
+                    {
+                        <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                            Admin
+                        </a>
+                    }
+                    else if (User.IsInRole("Student"))
+                    {
+                        <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                            Student
+                        </a>
+                    }
+                    else if (User.IsInRole("Developer"))
+                    {
+                        <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                            Developer
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ERP_System</a>
+
+                    }
+                }
+                else
+                {
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ERP_System</a>
+
+                }
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between" id="navbarMain">
+                    <ul class="navbar-nav flex-grow-1">
+                        @* <li class="nav-item"> *@
+                        @*     <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a> *@
+                        @* </li> *@
+                        @* <li class="nav-item"> *@
+                        @*     <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">Privacy</a> *@
+                        @* </li> *@
+
+                    </ul>
+
+                    <ul class="navbar-nav">
+
+
+                        @* <li class="nav-item"> *@
+                        @*     <a class="nav-link text-dark" href="~/StudentArea/StudentAccount/Registration">Student Registration</a> *@
+                        @* </li> *@
+
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                <form method="post" action="/Account/Logout" class="d-inline">
+                                    <button type="submit" class="btn btn-link nav-link text-dark p-0 mt-2">
+                                        [LOGOUT] @User?.Identity?.Name
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <div class="col-md-2 sidebar bg-light border-end min-vh-100 p-3">
+                    <ul class="list-group list-group-flush">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="list-group-item bg-dark text-white fw-bold">Admin</li>
+
+                            @* <li class="list-group-item"> *@
+                            @*     <a class="nav-link d-flex justify-content-between align-items-center" *@
+                            @*        data-bs-toggle="collapse" *@
+                            @*        href="#masterMenu" *@
+                            @*        role="button" *@
+                            @*        aria-expanded="false" *@
+                            @*        aria-controls="masterMenu" *@
+                            @*        style="color:black; font-weight:bold;"> *@
+                            @*         Master Area *@
+                            @*         <span class="ms-2">&#9662;</span> <!-- small arrow --> *@
+                            @*     </a> *@
+
+                            @*     <ul class="list-group collapse mt-2" id="masterMenu"> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/Qualification/Index" class="nav-item nav-link">Qualification</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/Specialization/Index" class="nav-item nav-link">Specialization</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/State/Index" class="nav-item nav-link">State</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/City/Index" class="nav-item nav-link">City</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/Location/Index" class="nav-item nav-link">Location</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/LeadSource/Index" class="nav-item nav-link">Lead Source</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/Technology/Index" class="nav-item nav-link">Technology</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/FeeMode/Index" class="nav-item nav-link">Fee Mode</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/Designation/Index" class="nav-item nav-link">Designation</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/ExamLevel/Index" class="nav-item nav-link">Exam Level</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/MasterArea/Gender/Index" class="nav-item nav-link">Gender</a> *@
+                            @*         </li> *@
+                            @*     </ul> *@
+                            @* </li> *@
+
+                            <li class="list-group-item"> 
+                                <a class="nav-link" href="#masterMenu" role="button" aria-expanded="false" aria-controls="masterMenu" style="color:black; font-weight:bold;"> Master Area </a> 
+                                <ul class="list-group mt-2" id="masterMenu"> 
+                                    <li class="list-group-item"> <a href="/MasterArea/Qualification/Index" class="nav-item nav-link">Qualification</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/Specialization/Index" class="nav-item nav-link">Specialization</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/State/Index" class="nav-item nav-link">State</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/City/Index" class="nav-item nav-link">City</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/Location/Index" class="nav-item nav-link">Location</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/LeadSource/Index" class="nav-item nav-link">Lead Source</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/Technology/Index" class="nav-item nav-link">Technology</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/FeeMode/Index" class="nav-item nav-link">Fee Mode</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/Designation/Index" class="nav-item nav-link">Designation</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/ExamLevel/Index" class="nav-item nav-link">Exam Level</a> </li> 
+                                    <li class="list-group-item"> <a href="/MasterArea/Gender/Index" class="nav-item nav-link">Gender</a> </li> 
+                                </ul> 
+                             </li>
+
+                            <li class="list-group-item"><a href="~/EmployeeArea/Employee/Registration">Add Employee</a></li>
+                            <li class="list-group-item"><a href="~/Admin/Index">Manage Roles</a></li>
+                        }
+                        else if (User.IsInRole("Student"))
+                        {
+                            <li class="list-group-item bg-dark text-white fw-bold">Student</li>
+                            <li class="list-group-item"><a href="~/StudentArea/StudentAccount/Dashboard">Dashboard</a></li>
+                            <li class="list-group-item"><a href="~/StudentArea/StudentAccount/Registration">Registration Form</a></li>
+                            <li class="list-group-item"><a href="~/StudentArea/StudentAccount/Profile">Profile</a></li>
+                        }
+                        else if (User.IsInRole("Developer"))
+                        {
+                             <li class="list-group-item bg-dark text-white fw-bold">Developer</li>
+
+                            @* <li class="list-group-item"> *@
+                            @*     <a class="d-flex justify-content-between align-items-center text-decoration-none" *@
+                            @*        style="color:black; font-weight:bold;" *@
+                            @*        data-bs-toggle="collapse" *@
+                            @*        href="#developerMenu" *@
+                            @*        role="button" *@
+                            @*        aria-expanded="false" *@
+                            @*        aria-controls="developerMenu"> *@
+                            @*         Developer Area *@
+                            @*         <span class="ms-2">&#9662;</span> <!-- down arrow --> *@
+                            @*     </a> *@
+
+                            @*     <ul class="list-group collapse mt-2" id="developerMenu"> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/Developer/TrainingCourse/Index" class="nav-item nav-link">Training Course</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/Developer/TrainingTopic/Index" class="nav-item nav-link">Training Topic</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/Developer/TopicContent/Index" class="nav-item nav-link">Topic Content</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/Developer/TrainingCourseFee/Index" class="nav-item nav-link">Training Course Fee</a> *@
+                            @*         </li> *@
+                            @*         <li class="list-group-item"> *@
+                            @*             <a href="/Developer/TrainingCourseTopic/Index" class="nav-item nav-link">Training Course Topic</a> *@
+                            @*         </li> *@
+                            @*     </ul> *@
+                            @* </li> *@
+
+                            <li class="list-group-item"> 
+                                <a class="d-flex justify-content-between align-items-center text-decoration-none" style="color:black; font-weight:bold;" href="#developerMenu" role="button" aria-expanded="false" aria-controls="developerMenu"> Developer Area <span class="bi bi-chevron-down"></span> </a>
+                                <ul class="list-group mt-2" id="developerMenu"> 
+                                    <li class="list-group-item"> <a href="/Developer/TrainingCourse/Index" class="nav-item nav-link">Training Course</a> </li> 
+                                    <li class="list-group-item"> <a href="/Developer/TrainingTopic/Index" class="nav-item nav-link">Training Topic</a> </li> 
+                                    <li class="list-group-item"> <a href="/Developer/TopicContent/Index" class="nav-item nav-link">Topic Content</a> </li> 
+                                    <li class="list-group-item"> <a href="/Developer/TrainingCourseFee/Index" class="nav-item nav-link">Training Course Fee</a> </li> 
+                                    <li class="list-group-item"> <a href="/Developer/TrainingCourseTopic/Index" class="nav-item nav-link">Training Course Topic</a> </li> 
+                                </ul> 
+                             </li>
+                        }
+                        else if (User.IsInRole("Accountant"))
+                        {
+                            <li class="list-group-item bg-dark text-white fw-bold">Accountant</li>
+                            <li class="list-group-item"><a asp-area="Accountant" asp-controller="Accounts" asp-action="Dashboard">Dashboard</a></li>
+                            <li class="list-group-item"><a asp-area="Accountant" asp-controller="Accounts" asp-action="Reports">Reports</a></li>
+                        }
+
+                        else if (User.IsInRole("GroupLeader"))
+                        {
+                            <li class="list-group-item bg-dark text-white fw-bold">Group Leader</li>
+                            <li class="list-group-item"><a asp-area="GroupLeader" asp-controller="Team" asp-action="Dashboard">Dashboard</a></li>
+                            <li class="list-group-item"><a asp-area="GroupLeader" asp-controller="Team" asp-action="AssignTasks">Assign Tasks</a></li>
+                        }
+
+                        else if (User.IsInRole("Trainer"))
+                        {
+                            <li class="list-group-item bg-dark text-white fw-bold">Trainer</li>
+                            <li class="list-group-item"><a asp-area="Trainer" asp-controller="Course" asp-action="Dashboard">Dashboard</a></li>
+                            <li class="list-group-item"><a asp-area="Trainer" asp-controller="Course" asp-action="CreateCourse">Create Course</a></li>
+                        }   
+                    </ul>
+                </div>
+            }
+            
+
+
+
+            <div class="@(SignInManager.IsSignedIn(User) ? "col-md-10" : "col-md-12")">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <footer class="border-top footer text-muted mt-3">
+        <div class="container-fluid text-center py-2">
+            &copy; 2025 - ERP_System - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

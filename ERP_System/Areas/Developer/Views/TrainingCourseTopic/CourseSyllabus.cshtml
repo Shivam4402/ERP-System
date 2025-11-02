@@ -1,0 +1,235 @@
+﻿ @* @model ERP_Model.Models.TblTrainingCourse  *@
+
+
+ @* @{  *@
+ @*     ViewData["Title"] = "CourseSyllabus";  *@
+ @*     Layout = "~/Views/Shared/_Layout.cshtml";  *@
+ @* }  *@
+
+
+ @* <div class="container my-4" id="dv">  *@
+ @*     <div class="row mb-3">  *@
+ @*         <div class="col-md-12">  *@
+ @*             <div class="card shadow-sm rounded-3">  *@
+ @*                 <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">  *@
+ @*                     <h4 class="mb-0">Course Details</h4>  *@
+
+ @*                     <div class="d-flex gap-2">  *@
+ @*                         <!-- Print Button -->  *@
+ @*                         <button type="button" class="btn btn-success" onclick="PrintSyllabus()">  *@
+ @*                             🖨 Print  *@
+ @*                         </button>  *@
+
+ @*                         <!-- Download PDF Form -->  *@
+ @*                         <form method="post" asp-area="Developer" asp-controller="TrainingCourseTopic" asp-action="DownloadPdf" class="m-0">  *@
+ @*                             <textarea id="htmlContent" name="htmlContent" hidden></textarea>  *@
+ @*                             <button type="submit" class="btn btn-warning text-white" onclick="setHtml()">  *@
+ @*                                 ⬇ Download PDF  *@
+ @*                             </button>  *@
+ @*                         </form>  *@
+ @*                     </div>  *@
+ @*                 </div>  *@
+
+ @*             </div>  *@
+ @*         </div>  *@
+ @*     </div>  *@
+
+ @*     @if (ViewData["course"] != null)  *@
+ @*     {  *@
+ @*         ERP_Model.Models.TblTrainingCourse c = (ERP_Model.Models.TblTrainingCourse)ViewData["course"];  *@
+
+ @*         <div class="card shadow-sm rounded-3">  *@
+ @*             <div class="card-header bg-dark text-white">  *@
+ @*                 <h4 class="mb-0">@c.CourseName (@c.CourseCode)</h4>  *@
+
+ @*             </div>  *@
+ @*             <div class="card-body">  *@
+ @*                 <h5 class="fw-bold mb-3">Course Details</h5>  *@
+
+ @*                 <table class="table table-bordered table-striped">  *@
+ @*                     <tbody>  *@
+
+ @*                         <tr>  *@
+
+ @*                             <th style="width: 200px;">Course Name</th>  *@
+
+ @*                             <td>@c.CourseName</td>  *@
+ @*                         </tr>  *@
+ @*                         <tr>  *@
+ @*                             <th>Course Code</th>  *@
+ @*                             <td>@c.CourseCode</td>  *@
+ @*                         </tr>  *@
+ @*                         <tr>  *@
+ @*                             <th>Course Fees</th>  *@
+ @*                             <td>  *@
+ @*                                 <ul class="list-unstyled mb-0">  *@
+ @*                                     @foreach (var f in c.TblTrainingCourseFees)  *@
+ @*                                     {  *@
+ @*                                         <li>  *@
+ @*                                             <span class="fw-bold">@f.Amount</span>  *@
+ @*                                             <small class="text-muted">(@f.FeeMode.FeeModeName)</small>  *@
+ @*                                         </li>  *@
+ @*                                     }  *@
+ @*                                 </ul>  *@
+ @*                             </td>  *@
+ @*                         </tr>  *@
+ @*                     </tbody>  *@
+ @*                 </table>  *@
+
+ @*                 <h5 class="fw-bold mt-4">Syllabus:</h5>  *@
+ @*                 <ul class="list-group list-group-flush">  *@
+ @*                     @foreach (var t in c.TblTrainingCourseTopics)  *@
+ @*                     {  *@
+ @*                         <li class="list-group-item">  *@
+ @*                             <h5 class="fw-bold mt-4">  *@
+ @*                                 @t.Topic.TopicName (@(t.Topic.TblTopicContents != null ? t.Topic.TblTopicContents.Count : 0)  Days)  *@
+ @*                             </h5>  *@
+
+
+
+
+ @*                             @if (t.Topic.TblTopicContents != null && t.Topic.TblTopicContents.Any())  *@
+ @*                             {  *@
+ @*                                 <ul class="mt-2">  *@
+ @*                                     @foreach (var content in t.Topic.TblTopicContents)  *@
+ @*                                     {  *@
+ @*                                         <li>➡️ @content.ContentName</li>  *@
+ @*                                     }  *@
+ @*                                 </ul>  *@
+ @*                             }  *@
+
+
+
+
+ @*                         </li>  *@
+ @*                     }  *@
+ @*                 </ul>  *@
+ @*             </div>  *@
+ @*         </div>  *@
+ @*     }  *@
+ @* </div>  *@
+
+
+
+ @* <script>  *@
+ @*     const PrintSyllabus=()=>{  *@
+
+ @*          var printContents = document.getElementById("dv").innerHTML;  *@
+ @*          var originalContents = document.body.innerHTML;  *@
+ @*          document.body.innerHTML = printContents;  *@
+ @*          window.print();  *@
+ @*          document.body.innerHTML = originalContents;  *@
+
+ @*     }  *@
+
+ @*     function setHtml() {  *@
+ @*         document.getElementById("htmlContent").value =  *@
+ @*             document.getElementById("pdfContent").innerHTML;  *@
+ @*     }  *@
+
+ @* </script>  *@
+
+
+
+
+
+
+
+
+
+
+
+
+@model ERP_Model.Models.TblTrainingCourse
+
+@{
+    ViewData["Title"] = "Course Syllabus";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-4" id="dv">
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <div class="card shadow-sm rounded-3">
+                <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Course Details</h4>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-success" onclick="PrintSyllabus()">🖨 Print</button>
+                        <a class="btn btn-danger"
+                           href="@Url.Action("DownloadCourseSyllabus", "TrainingCourseTopic", new { area = "Developer", course_id = Model.CourseId })">
+                            ⬇ Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Card -->
+    <div class="card shadow-sm rounded-3">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">@Model.CourseName (@Model.CourseCode)</h4>
+        </div>
+        <div class="card-body">
+            <h5 class="fw-bold mb-3">Course Details</h5>
+            <table class="table table-bordered table-striped">
+                <tbody>
+                    <tr>
+                        <th style="width:200px;">Course Name</th>
+                        <td>@Model.CourseName</td>
+                    </tr>
+                    <tr>
+                        <th>Course Code</th>
+                        <td>@Model.CourseCode</td>
+                    </tr>
+                    <tr>
+                        <th>Course Fees</th>
+                        <td>
+                            <ul class="list-unstyled mb-0">
+                                @foreach (var f in Model.TblTrainingCourseFees)
+                                {
+                                    <li>
+                                        <span class="fw-bold">@f.Amount</span>
+                                        <small class="text-muted">(@f.FeeMode.FeeModeName)</small>
+                                    </li>
+                                }
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5 class="fw-bold mt-4">Syllabus:</h5>
+            <ul class="list-group list-group-flush">
+                @foreach (var t in Model.TblTrainingCourseTopics)
+                {
+                    <li class="list-group-item">
+                        <h5 class="fw-bold mt-4">
+                            @t.Topic.TopicName (@(t.Topic.TblTopicContents?.Count ?? 0) Days)
+                        </h5>
+                        @if (t.Topic.TblTopicContents?.Any() == true)
+                        {
+                            <ul type="square" class="mt-2">
+                                @foreach (var content in t.Topic.TblTopicContents)
+                                {
+                                    <li>@content.ContentName</li>
+                                }
+                            </ul>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    function PrintSyllabus() {
+        var printContents = document.getElementById("dv").innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+
+</script>

@@ -1,0 +1,165 @@
+﻿ @model ERP_Model.Models.TblTrainingTopic 
+ @{ 
+     ViewData["Title"] = "Index"; 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+ } 
+
+
+ <div class="row"> 
+     <div class="col-md-4">
+
+
+        @using (Html.BeginForm(FormMethod.Post))
+        { 
+             <div class="card"> 
+                 <div class="card-header bg-primary text-white"> 
+                     <h4>!!.Training Topic.!!</h4> 
+                 </div> 
+                 <div class="card-body"> 
+                     @Html.HiddenFor(m => m.TopicId, new { id = "txttopicid" }) 
+
+                     <div class="mb-3"> 
+                         <label>Topic Name:</label> 
+                         @Html.TextBoxFor(m => m.TopicName, new { @class = "form-control", id = "txttopicname" }) 
+                     </div> 
+                 </div> 
+
+                 <div class="card-footer">
+
+                    <div class="card-footer">
+                        <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                        <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateTopic()" />
+                        <input type="button" value="Clear" class="btn btn-danger" onclick="ClearData()" />
+                    </div>
+
+                 </div> 
+             </div> 
+            
+         }
+
+
+
+
+        @if (ViewBag.Msg != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                @ViewBag.Msg
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+
+
+     </div> 
+
+     <div class="col-md-8"> 
+         <table class="table table-bordered"> 
+             <thead> 
+                 <tr> 
+                     <th>Sr.No</th> 
+                     <th>Topic Name</th> 
+                     <th>Action</th> 
+                 </tr> 
+             </thead> 
+             <tbody> 
+
+                 @{ 
+                     var topics = ViewBag.Topics as List<ERP_Model.Models.TblTrainingTopic>; 
+
+                     @if (topics != null && topics.Any()) 
+                     { 
+                         int i = 1; 
+
+                         foreach (var item in topics) 
+                         { 
+                             <tr> 
+                                 <td>@i</td> 
+                                 <td>@item.TopicName</td> 
+                                 <td>
+                                    <input type='button' value='View' onclick='ViewTopic(@item.TopicId)' class='btn btn-warning btn-sm' />&nbsp;
+                                    <input type='button' value='Delete' onclick='DeleteTopic(@item.TopicId)' class='btn btn-danger btn-sm' />
+
+                                 </td> 
+                             </tr> 
+
+                             i++; 
+
+                         } 
+                     } 
+                     else 
+                     { 
+                         <tr><td colspan="3">No records found</td></tr> 
+                     } 
+                 } 
+               
+             </tbody> 
+         </table> 
+     </div> 
+ </div>
+
+
+
+
+
+<script>
+    const ViewTopic = async (id) => {
+        const response = await fetch("/Developer/TrainingTopic/GetById/"+id);
+        const data = await response.json();
+
+        document.getElementById("txttopicid").value = data.topicId;
+        document.getElementById("txttopicname").value = data.topicName;
+
+        document.getElementById("btnupdate").removeAttribute("hidden");
+        document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+    }
+
+    const UpdateTopic = async () => {
+        var topic    = {
+            "TopicId": document.getElementById("txttopicid").value,
+            "TopicName": document.getElementById("txttopicname").value,
+        };
+
+        const response = await fetch("/Developer/TrainingTopic/Update", {
+            method: 'PUT',
+            body: JSON.stringify(topic),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const result = await response.json();
+        alert(result.message);
+        if (result.success) location.reload();
+        ClearData();
+    }
+
+    const DeleteTopic = async (id) => {
+        if (confirm("Are you sure you want to delete this topic?")) {
+            const response = await fetch("/Developer/TrainingTopic/Delete/" + id, {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" }
+            });
+
+            const result = await response.json();
+            alert(result.message);
+            if (result.success) location.reload();
+        }
+    }
+
+    const ClearData = () => {
+        document.getElementById("txttopicname").value = "";
+        
+
+        document.getElementById("btnsubmit").removeAttribute("hidden");
+        document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+    }
+
+    ClearData();
+</script>
+
+
+
+
+
+

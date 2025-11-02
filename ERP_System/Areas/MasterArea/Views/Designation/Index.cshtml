@@ -1,0 +1,196 @@
+﻿@model ERP_Model.Models.TblDesignation
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+    var designation = ViewData["DesignationList"] as List<ERP_Model.Models.TblDesignation>;
+
+}
+
+
+<div class="row">
+
+    <div class="col-md-4">
+
+
+
+
+        <form method="post" action="/MasterArea/Designation/Index">
+
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.Designation Form.!!</h4>
+                </div>
+                <div class="card-body">
+
+                    @Html.HiddenFor(e => e.DesignationId, new { id = "txtdesignationid" })
+
+                    <div class="mb-3">
+                        <label>Designation Name:</label>
+                        @Html.TextBoxFor(e => e.DesignationName, new { @class = "form-control", id = "txtdesignation" })
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                    <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateDesignation()" />
+                    <input type="button" value="Clear" class="btn btn-danger" onclick="ClearData()" />
+
+                </div>
+
+            </div>
+
+
+
+        </form>
+
+
+
+
+        @* Success Alert *@ 
+
+        @if (ViewData["msg"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @ViewData["msg"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Designation Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+
+
+                @if (designation != null && designation.Any())
+                {
+                    int i = 1;
+                    foreach (var d in designation)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@d.DesignationName</td>
+
+                            <td>
+                                <input type='button' value='View' onclick='ViewDesignation(@d.DesignationId)' class='btn btn-warning btn-sm' />&nbsp;
+                                <input type='button' value='Delete' onclick='DeleteDesignation(@d.DesignationId)' class='btn btn-danger btn-sm' />
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="2">No records found</td></tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    const ViewDesignation = async (id) => {
+
+          const response = await fetch("/MasterArea/Designation/GetById/" + id);
+          const data = await response.json();
+
+          console.log(data);
+
+          document.getElementById("txtdesignationid").value = data.designationId;
+          document.getElementById("txtdesignation").value = data.designationName;
+
+
+           document.getElementById("btnupdate").removeAttribute("hidden");
+           document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+
+       }
+
+
+
+    const UpdateDesignation = async () => {
+        const d = {
+            DesignationId: document.getElementById("txtdesignationid").value,
+            DesignationName: document.getElementById("txtdesignation").value
+        };
+
+        console.log(d);
+
+        const response = await fetch("/MasterArea/Designation/Update", {
+            method: "PUT",
+            body: JSON.stringify(d),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const result = await response.json();
+
+        console.log(result);
+
+        if (result.success) {
+            alert(result.message);
+            location.reload();
+        } else {
+            alert("Update failed.");
+        }
+    };
+
+
+
+    const DeleteDesignation= async (id) => {
+
+        if (confirm("Really want to delete this Designation?")) {
+
+            const response = await fetch("/MasterArea/Designation/Delete/" + id, {
+                method: 'POST', // using POST instead of DELETE
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+
+            const result = await response.json();
+            console.log(result);
+
+            if (result.success) {
+                alert(result.message);
+                location.reload();
+            } else {
+                alert("Failed to delete.");
+            }
+        }
+    };
+
+
+
+       const ClearData = () => {
+
+            document.getElementById("txtdesignation").value = "";
+
+            document.getElementById("btnsubmit").removeAttribute("hidden");
+            document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+        }
+
+        ClearData();
+
+
+</script>

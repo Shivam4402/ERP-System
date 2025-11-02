@@ -1,0 +1,81 @@
+﻿@model ERP_Model.Models.EditRoleViewModel
+
+@{
+    ViewData["Title"] = "Edit Role";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        @using (Html.BeginForm("EditRole", "Admin", FormMethod.Post))
+        {
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.Edit Form.!!</h4>
+                </div>
+
+                <div class="card-body">
+
+                    @Html.HiddenFor(e => e.Id)
+
+
+                    <div class="mb-3">
+                        <label>Enter Role Name:</label>
+                        @Html.TextBoxFor(e => e.RoleName, new { @class = "form-control" })
+                    </div>
+
+
+
+
+                </div>
+
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" />
+                    <input type="reset" value="Clear" class="btn btn-danger" />
+                 </div>
+
+            </div>
+
+            <hr />
+
+            <div class="mt-2">
+
+                <h4> Users In This Role:</h4>
+
+                @if (Model.Users != null && Model.Users.Any())
+                {
+
+                    <ul>
+
+                        @foreach (var user in Model.Users)
+                        {
+                            <li>
+                                @user
+                            </li>
+                        }
+
+                    </ul>
+                }
+                else
+                {
+                    <p style="color:red"> No User Added..!!</p>
+                }
+
+                <hr />
+
+                <a class="btn btn-outline-primary" href="/Admin/EditUsersInRole?roleId=@Model.Id">Add Or Remove Users from This Role</a>
+
+            </div>
+
+
+                
+       
+        }
+
+
+
+    </div>
+</div>

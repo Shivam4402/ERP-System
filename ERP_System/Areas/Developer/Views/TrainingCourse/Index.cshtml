@@ -1,0 +1,162 @@
+﻿@model ERP_Model.Models.TblTrainingCourse
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+
+    var courses = ViewData["CourseList"] as List<ERP_Model.Models.TblTrainingCourse>;
+    var technologies = ViewData["TechnologyList"] as List<ERP_Model.Models.TblTechnology>;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" action="/Developer/TrainingCourse/Index">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!. Training Course .!!</h4>
+                </div>
+                <div class="card-body">
+
+                    @Html.HiddenFor(e => e.CourseId, new { id = "txtcourseid" })
+
+                    <div class="mb-3">
+                        <label>Course Name:</label>
+                        @Html.TextBoxFor(e => e.CourseName, new { @class = "form-control", id = "txtcoursename" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Course Code:</label>
+                        @Html.TextBoxFor(e => e.CourseCode, new { @class = "form-control", id = "txtcoursecode" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Technology:</label>
+                        <select class="form-control" id="ddltechnology" name="TechnologyId">
+                            <option value="">--Select--</option>
+                            @foreach (var tech in technologies)
+                            {
+                                <option value="@tech.TechnologyId">@tech.TechnologyName</option>
+                            }
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                    <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateCourse()" />
+                    <input type="button" value="Clear" class="btn btn-danger" onclick="ClearData()" />
+                </div>
+            </div>
+        </form>
+
+        @if (ViewData["msg"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                @ViewData["msg"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Course Name</th>
+                    <th>Course Code</th>
+                    <th>Technology</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (courses != null && courses.Any())
+                {
+                    int i = 1;
+                    foreach (var c in courses)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@c.CourseName</td>
+                            <td>@c.CourseCode</td>
+                            <td>@c.Technology.TechnologyName</td>
+                            <td>
+                                <input type='button' value='View' onclick='ViewCourse(@c.CourseId)' class='btn btn-warning btn-sm' />&nbsp;
+                                <input type='button' value='Delete' onclick='DeleteCourse(@c.CourseId)' class='btn btn-danger btn-sm' />
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="5">No records found</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const ViewCourse = async (id) => {
+        const response = await fetch("/Developer/TrainingCourse/GetById/" + id);
+        const data = await response.json();
+
+        document.getElementById("txtcourseid").value = data.courseId;
+        document.getElementById("txtcoursename").value = data.courseName;
+        document.getElementById("txtcoursecode").value = data.courseCode;
+        document.getElementById("ddltechnology").value = data.technologyId;
+
+        document.getElementById("btnupdate").removeAttribute("hidden");
+        document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+    }
+
+    const UpdateCourse = async () => {
+        var course = {
+            "CourseId": document.getElementById("txtcourseid").value,
+            "CourseName": document.getElementById("txtcoursename").value,
+            "CourseCode": document.getElementById("txtcoursecode").value,
+            "TechnologyId": document.getElementById("ddltechnology").value,
+            
+        };
+
+        const response = await fetch("/Developer/TrainingCourse/Update", {
+            method: 'PUT',
+            body: JSON.stringify(course),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const result = await response.json();
+        alert(result.message);
+        if (result.success) location.reload();
+        ClearData();
+    }
+
+    const DeleteCourse = async (id) => {
+        if (confirm("Are you sure you want to delete this course?")) {
+            const response = await fetch("/Developer/TrainingCourse/Delete/" + id, {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" }
+            });
+
+            const result = await response.json();
+            alert(result.message);
+            if (result.success) location.reload();
+        }
+    }
+
+    const ClearData = () => {
+        document.getElementById("txtcoursename").value = "";
+        document.getElementById("txtcoursecode").value = "";
+        document.getElementById("ddltechnology").value = "";
+
+        document.getElementById("btnsubmit").removeAttribute("hidden");
+        document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+    }
+
+    ClearData();
+</script>

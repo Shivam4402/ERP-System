@@ -1,0 +1,130 @@
+﻿@model ERP_Model.Models.TblState
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+    var states = ViewData["StatesList"] as List<ERP_Model.Models.TblState>;
+}
+
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" action="/MasterArea/State/Index">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.State Form.!!</h4>
+                </div>
+                <div class="card-body">
+                    @Html.HiddenFor(s => s.StateId, new { id = "txtstateid" })
+                    <div class="mb-3">
+                        <label>State Name:</label>
+                        @Html.TextBoxFor(s => s.StateName, new { @class = "form-control", id = "txtstatename" })
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                    <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateState()" />
+                    <input type="button" value="Clear" class="btn btn-danger" onclick="ClearState()" />
+                </div>
+            </div>
+        </form>
+
+        @if (ViewData["msg"] != null)
+        {
+            <div class="alert alert-success mt-2 alert-dismissible fade show" role="alert">
+                @ViewData["msg"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>State Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (states != null && states.Any())
+                {
+                    int i = 1;
+                    foreach (var s in states)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@s.StateName</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" onclick="ViewState(@s.StateId)">View</button>
+                                <button class="btn btn-danger btn-sm" onclick="DeleteState(@s.StateId)">Delete</button>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="3">No records found</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const ViewState = async (id) => {
+        const res = await fetch("/MasterArea/State/GetById/" + id);
+        const data = await res.json();
+        document.getElementById("txtstateid").value = data.stateId;
+        document.getElementById("txtstatename").value = data.stateName;
+        document.getElementById("btnupdate").removeAttribute("hidden");
+        document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+    }
+
+    const UpdateState = async () => {
+
+        let state = {
+            "StateId": document.getElementById("txtstateid").value,
+            "StateName": document.getElementById("txtstatename").value
+        };
+
+        const response = await fetch("/MasterArea/State/Update", {
+            method: 'POST',
+            body: JSON.stringify(state),
+            headers: { "Content-Type": "application/json" }
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert(result.message);
+            location.reload();
+        }
+    }
+
+    const DeleteState = async (id) => {
+        if (confirm("Do you really want to delete?")) {
+            const response = await fetch("/MasterArea/State/Delete/" + id, {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" }
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert(result.message);
+                location.reload();
+            }
+        }
+    }
+
+    const ClearState = () => {
+        document.getElementById("txtstatename").value = "";
+        document.getElementById("txtstateid").value = "";
+        document.getElementById("btnsubmit").removeAttribute("hidden");
+        document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+    }
+
+    ClearState();
+</script>

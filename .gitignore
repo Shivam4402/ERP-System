@@ -1,0 +1,69 @@
+# Visual Studio cache and user-specific files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]estResults/
+x64/
+x86/
+[Aa]rtifacts/
+project.lock.json
+project.fragment.lock.json
+
+# NuGet packages
+*.nupkg
+*.snupkg
+*.nuspec
+*.psmdcp
+packages/
+!**/packages/build/
+!**/packages/repositories.config
+
+# ASP.NET temporary files
+aspnet_client/
+
+# Web-specific folders
+wwwroot/lib/
+node_modules/
+bower_components/
+
+# Configuration files
+appsettings.Development.json
+appsettings.*.json
+
+# Publish output
+publish/
+dist/
+*.publish.xml
+*.pubxml
+*.pubxml.user
+*.pdb
+
+# IDE-specific
+.idea/
+*.sln.iml
+
+# Temporary or generated files
+*.tmp
+*.log
+*.vsidx
+*.dbmdl
+*.bak
+*.cache
+*.sqlite
+
+# ReSharper and Rider
+_ReSharper*/
+*.DotSettings.user
+
+# macOS / Windows system files
+.DS_Store
+Thumbs.db
+desktop.ini

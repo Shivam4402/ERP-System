@@ -1,0 +1,195 @@
+﻿@model ERP_Model.Models.TblLocation
+
+@{
+    ViewData["Title"] = "Location";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+    var states = ViewData["StateList"] as List<ERP_Model.Models.TblState>;
+    var locationList = ViewData["LocationList"] as List<ERP_Model.Models.TblLocation>;
+    var cities = ViewData["Cities"] as List<ERP_Model.Models.TblCity>;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" action="/MasterArea/Location/Index">
+            @Html.HiddenFor(e => e.LocationId, new { id = "txtlocationid" })
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4>!!.Location Form.!!</h4>
+                </div>
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label>Select State:</label>
+                        <select id="ddState" onchange="FetchCities()" class="form-control">
+                            <option selected disabled>Select State</option>
+                            @foreach (var s in states)
+                            {
+                                <option value="@s.StateId">@s.StateName</option>
+                            }
+
+                        </select>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label>City:</label>
+                        <select id="ddcity" name="CityId" class="form-control">
+                            <option selected disabled>Select City</option>
+                            @foreach (var c in cities)
+                            {
+                                <option value="@c.CityId">@c.CityName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Location Name:</label>
+                        @Html.TextBoxFor(e => e.LocationName, new { @class = "form-control", id = "txtlocation" })
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <input type="submit" value="Submit" class="btn btn-primary" id="btnsubmit" />
+                    <input type="button" value="Update" class="btn btn-success" id="btnupdate" onclick="UpdateLocation()" />
+                    <input type="button" value="Clear" class="btn btn-danger" onclick="ClearData()" />
+                </div>
+            </div>
+        </form>
+
+        @if (ViewData["msg"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                @ViewData["msg"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Location Name</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (locationList != null && locationList.Any())
+                {
+                    int i = 1;
+                    foreach (var l in locationList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@l.LocationName</td>
+                            <td>@l.City?.CityName</td>
+                            <td>@l.City?.State?.StateName</td>
+                            <td>
+                                <input type="button" value="View" class="btn btn-warning btn-sm" onclick="ViewLocation(@l.LocationId)" />
+                                <input type="button" value="Delete" class="btn btn-danger btn-sm" onclick="DeleteLocation(@l.LocationId)" />
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const ViewLocation = async (id) => {
+
+            const response = await fetch("/MasterArea/Location/GetById/" + id);
+            const data = await response.json();
+
+            document.getElementById("txtlocationid").value = data.locationId;
+            document.getElementById("ddState").value = data.stateId;
+
+            await FetchCities(data.stateId);
+
+            document.getElementById("ddcity").value = data.cityId;
+            document.getElementById("txtlocation").value = data.locationName;
+
+        document.getElementById("btnupdate").removeAttribute("hidden");
+        document.getElementById("btnsubmit").setAttribute("hidden", "hidden");
+    };
+
+
+    const FetchCities=async(stateId = null)=>{
+
+      var sid=stateId || document.getElementById("ddState").value;
+        if (!sid) return;
+
+      const response=await fetch("/MasterArea/Location/GetCityByStateId/"+sid);
+      const cities=await response.json();
+      console.log(cities);
+
+      var data="<option selected disabled>Select City</option>";
+
+      cities.forEach(function(d,k){
+          data+="<option value="+d.cityId+">"+d.cityName+"</option>"
+      })
+
+      document.getElementById("ddcity").innerHTML=data;
+
+    }
+
+
+
+
+    const UpdateLocation = async () => {
+        const location = {
+            LocationId: document.getElementById("txtlocationid").value,
+            LocationName: document.getElementById("txtlocation").value,
+            CityId: document.getElementById("ddcity").value
+        };
+
+        const response = await fetch("/MasterArea/Location/Update", {
+            method: "POST",
+            body: JSON.stringify(location),
+            headers: { "Content-Type": "application/json" }
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert(result.message);
+            location.reload();
+        } else {
+            alert("Update failed");
+        }
+    };
+
+    const DeleteLocation = async (id) => {
+        if (confirm("Are you sure you want to delete this location?")) {
+            const response = await fetch("/MasterArea/Location/Delete/" + id, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                alert(result.message);
+                location.reload();
+            }
+        }
+    };
+
+    const ClearData = () => {
+        document.getElementById("ddState").selectedIndex = 0;
+        document.getElementById("txtlocation").value = "";
+        document.getElementById("ddcity").selectedIndex = 0;
+        document.getElementById("btnsubmit").removeAttribute("hidden");
+        document.getElementById("btnupdate").setAttribute("hidden", "hidden");
+    };
+
+    ClearData();
+</script>
+
